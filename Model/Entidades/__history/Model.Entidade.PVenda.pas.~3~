@@ -1,0 +1,156 @@
+unit Model.Entidade.PVenda;
+
+interface
+
+uses
+  SysUtils, 
+  Generics.Collections, 
+  Aurelius.Mapping.Attributes, 
+  Aurelius.Types.Blob, 
+  Aurelius.Types.DynamicProperties, 
+  Aurelius.Types.Nullable, 
+  Aurelius.Types.Proxy;
+
+type
+  TPVENDA = class;
+  
+  [Entity]
+  [Table('PVENDA')]
+  [Id('FCOD', TIdGenerator.None)]
+  TPVENDA = class
+  private
+    [Column('CODEMP', [TColumnProp.Required])]
+    FCODEMP: Integer;
+    
+    [Column('COD', [TColumnProp.Required])]
+    FCOD: Integer;
+    
+    [Column('CODCLI_PV', [])]
+    FCODCLI_PV: Nullable<Integer>;
+    
+    [Column('CODVEND_PV', [])]
+    FCODVEND_PV: Nullable<Integer>;
+    
+    [Column('CODCOND_PV', [], 2)]
+    FCODCOND_PV: Nullable<string>;
+    
+    [Column('DATA', [])]
+    FDATA: Nullable<TDateTime>;
+    
+    [Column('CANCELADO', [], 1)]
+    FCANCELADO: Nullable<string>;
+    
+    [Column('DTCANCELADO', [])]
+    FDTCANCELADO: Nullable<TDateTime>;
+    
+    [Column('COMPRADOR', [], 40)]
+    FCOMPRADOR: Nullable<string>;
+    
+    [Column('MSGADICIONAL', [], 100)]
+    FMSGADICIONAL: Nullable<string>;
+    
+    [Column('DTINC', [])]
+    FDTINC: Nullable<TDateTime>;
+    
+    [Column('DTALT', [])]
+    FDTALT: Nullable<TDateTime>;
+    
+    [Column('DTEXC', [])]
+    FDTEXC: Nullable<TDateTime>;
+    
+    [Column('EXCLUIDO', [], 1)]
+    FEXCLUIDO: Nullable<string>;
+    
+    [Column('CODPROF_PV', [])]
+    FCODPROF_PV: Nullable<Integer>;
+    
+    [Column('COO', [])]
+    FCOO: Nullable<Integer>;
+    
+    [Column('CCF', [])]
+    FCCF: Nullable<Integer>;
+    
+    [Column('CODMESCLA_PV', [])]
+    FCODMESCLA_PV: Nullable<Integer>;
+    
+    [Column('HASH', [], 40)]
+    FHASH: Nullable<string>;
+    
+    [Column('VRTOTAL_PV', [], 12, 2)]
+    FVRTOTAL_PV: Nullable<Double>;
+    
+    [Column('DAV', [])]
+    FDAV: Nullable<Integer>;
+    
+    [Column('VIAS_IMPRESSA', [])]
+    FVIAS_IMPRESSA: Nullable<Integer>;
+    
+    [Column('VIAS_IMPRESSA_USUARIO', [], 40)]
+    FVIAS_IMPRESSA_USUARIO: Nullable<string>;
+    
+    [Column('VIAS_IMPRESSA_DATAHORA', [])]
+    FVIAS_IMPRESSA_DATAHORA: Nullable<TDateTime>;
+    
+    [Column('ID_TRANSACTION', [])]
+    FID_TRANSACTION: Nullable<Integer>;
+    
+    [Column('NUMEROSEQUENCIALECF', [], 3)]
+    FNUMEROSEQUENCIALECF: Nullable<string>;
+    
+    [Column('CODMOBILE', [])]
+    FCODMOBILE: Nullable<Integer>;
+    
+    [Column('PROCESSA_EXP', [], 1)]
+    FPROCESSA_EXP: Nullable<string>;
+    
+    [Column('PRAZOENTREGA', [])]
+    FPRAZOENTREGA: Nullable<Integer>;
+    
+    [Column('CODMOV', [])]
+    FCODMOV: Nullable<Integer>;
+    
+    [Column('CODCUP', [])]
+    FCODCUP: Nullable<Integer>;
+  public
+    property CODEMP: Integer read FCODEMP write FCODEMP;
+    property COD: Integer read FCOD write FCOD;
+    property CODCLI_PV: Nullable<Integer> read FCODCLI_PV write FCODCLI_PV;
+    property CODVEND_PV: Nullable<Integer> read FCODVEND_PV write FCODVEND_PV;
+    property CODCOND_PV: Nullable<string> read FCODCOND_PV write FCODCOND_PV;
+    property DATA: Nullable<TDateTime> read FDATA write FDATA;
+    property CANCELADO: Nullable<string> read FCANCELADO write FCANCELADO;
+    property DTCANCELADO: Nullable<TDateTime> read FDTCANCELADO write FDTCANCELADO;
+    property COMPRADOR: Nullable<string> read FCOMPRADOR write FCOMPRADOR;
+    property MSGADICIONAL: Nullable<string> read FMSGADICIONAL write FMSGADICIONAL;
+    property DTINC: Nullable<TDateTime> read FDTINC write FDTINC;
+    property DTALT: Nullable<TDateTime> read FDTALT write FDTALT;
+    property DTEXC: Nullable<TDateTime> read FDTEXC write FDTEXC;
+    property EXCLUIDO: Nullable<string> read FEXCLUIDO write FEXCLUIDO;
+    property CODPROF_PV: Nullable<Integer> read FCODPROF_PV write FCODPROF_PV;
+    property COO: Nullable<Integer> read FCOO write FCOO;
+    property CCF: Nullable<Integer> read FCCF write FCCF;
+    property CODMESCLA_PV: Nullable<Integer> read FCODMESCLA_PV write FCODMESCLA_PV;
+    property HASH: Nullable<string> read FHASH write FHASH;
+    property VRTOTAL_PV: Nullable<Double> read FVRTOTAL_PV write FVRTOTAL_PV;
+    property DAV: Nullable<Integer> read FDAV write FDAV;
+    property VIAS_IMPRESSA: Nullable<Integer> read FVIAS_IMPRESSA write FVIAS_IMPRESSA;
+    property VIAS_IMPRESSA_USUARIO: Nullable<string> read FVIAS_IMPRESSA_USUARIO write FVIAS_IMPRESSA_USUARIO;
+    property VIAS_IMPRESSA_DATAHORA: Nullable<TDateTime> read FVIAS_IMPRESSA_DATAHORA write FVIAS_IMPRESSA_DATAHORA;
+    property ID_TRANSACTION: Nullable<Integer> read FID_TRANSACTION write FID_TRANSACTION;
+    property NUMEROSEQUENCIALECF: Nullable<string> read FNUMEROSEQUENCIALECF write FNUMEROSEQUENCIALECF;
+    property CODMOBILE: Nullable<Integer> read FCODMOBILE write FCODMOBILE;
+    property PROCESSA_EXP: Nullable<string> read FPROCESSA_EXP write FPROCESSA_EXP;
+    property PRAZOENTREGA: Nullable<Integer> read FPRAZOENTREGA write FPRAZOENTREGA;
+    property CODMOV: Nullable<Integer> read FCODMOV write FCODMOV;
+    property CODCUP: Nullable<Integer> read FCODCUP write FCODCUP;
+  end;
+  
+
+implementation
+
+initialization
+  RegisterEntity(TPVENDA);
+
+finalization
+
+end.

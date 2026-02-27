@@ -1,0 +1,780 @@
+unit Model.Entidade.Produto;
+
+interface
+
+uses
+  SysUtils, 
+  Generics.Collections, 
+  Aurelius.Mapping.Attributes, 
+  Aurelius.Types.Blob, 
+  Aurelius.Types.DynamicProperties, 
+  Aurelius.Types.Nullable, 
+  Aurelius.Types.Proxy;
+
+type
+  TPRODUTO = class;
+  
+  [Entity]
+  [Table('TB_PRODUTO')]
+  [Id('FCODEMP', TIdGenerator.None)]
+  [Id('FCOD', TIdGenerator.None)]
+  TPRODUTO = class
+  private
+    [Column('COD', [TColumnProp.Required])]
+    FCOD: Integer;
+    
+    [Column('CODMER', [])]
+    FCODMER: Nullable<Integer>;
+    
+    [Column('CODPLU', [])]
+    FCODPLU: Nullable<Integer>;
+    
+    [Column('PRODUTO', [], 40)]
+    FPRODUTO: Nullable<string>;
+    
+    [Column('DESCRICAORESUMIDA', [], 20)]
+    FDESCRICAORESUMIDA: Nullable<string>;
+    
+    [Column('PRECO', [], 15, 4)]
+    FPRECO: Nullable<Double>;
+    
+    [Column('DTPRECO', [])]
+    FDTPRECO: Nullable<TDateTime>;
+    
+    [Column('FLAGPV', [], 1)]
+    FFLAGPV: Nullable<string>;
+    
+    [Column('NBM', [], 12)]
+    FNBM: Nullable<string>;
+    
+    [Column('QTESTOQUE', [], 11, 3)]
+    FQTESTOQUE: Nullable<Double>;
+    
+    [Column('CUSTOMEDIO', [])]
+    FCUSTOMEDIO: Nullable<Double>;
+    
+    [Column('ULTIMOCUSTO', [])]
+    FULTIMOCUSTO: Nullable<Double>;
+    
+    [Column('QTEPREVENDA', [], 11, 3)]
+    FQTEPREVENDA: Nullable<Double>;
+    
+    [Column('DTINC', [])]
+    FDTINC: Nullable<TDateTime>;
+    
+    [Column('DTALT', [])]
+    FDTALT: Nullable<TDateTime>;
+    
+    [Column('DTEXC', [])]
+    FDTEXC: Nullable<TDateTime>;
+    
+    [Column('EXCLUIDO', [], 1)]
+    FEXCLUIDO: Nullable<string>;
+    
+    [Column('EXCPISCO', [], 1)]
+    FEXCPISCO: Nullable<string>;
+    
+    [Column('ISENTAPISCO', [], 1)]
+    FISENTAPISCO: Nullable<string>;
+    
+    [Column('TIPOPRO', [], 1)]
+    FTIPOPRO: Nullable<string>;
+    
+    [Column('FLAGDESC', [], 1)]
+    FFLAGDESC: Nullable<string>;
+    
+    [Column('COMPRA_ESP', [], 1)]
+    FCOMPRA_ESP: Nullable<string>;
+    
+    [Column('PERCDESC', [], 9, 4)]
+    FPERCDESC: Nullable<Double>;
+    
+    [Column('OBS_PV', [], 100)]
+    FOBS_PV: Nullable<string>;
+    
+    [Column('SOEAN', [], 1)]
+    FSOEAN: Nullable<string>;
+    
+    [Column('ESTMIN', [], 11, 3)]
+    FESTMIN: Nullable<Double>;
+    
+    [Column('ESTMAX', [], 11, 3)]
+    FESTMAX: Nullable<Double>;
+    
+    [Column('MEDIA_ULTMES', [], 12, 2)]
+    FMEDIA_ULTMES: Nullable<Double>;
+    
+    [Column('MVA', [], 9, 4)]
+    FMVA: Nullable<Double>;
+    
+    [Column('PERCOM', [], 9, 4)]
+    FPERCOM: Nullable<Double>;
+    
+    [Column('NUMETIQUETA_SIAC', [], 3)]
+    FNUMETIQUETA_SIAC: Nullable<string>;
+    
+    [Column('TIPO_SIAC', [], 2)]
+    FTIPO_SIAC: Nullable<string>;
+    
+    [Column('ORIGEMPRO_SIAC', [], 1)]
+    FORIGEMPRO_SIAC: Nullable<string>;
+    
+    [Column('DESCONTO_SIAC', [], 1)]
+    FDESCONTO_SIAC: Nullable<string>;
+    
+    [Column('DIGITAPRECO_SIAC', [], 1)]
+    FDIGITAPRECO_SIAC: Nullable<string>;
+    
+    [Column('QTEOBRIG_SIAC', [], 1)]
+    FQTEOBRIG_SIAC: Nullable<string>;
+    
+    [Column('QTEAUTORIZA_SIAC', [], 1)]
+    FQTEAUTORIZA_SIAC: Nullable<string>;
+    
+    [Column('MARCAPROPRIA_SIAC', [], 1)]
+    FMARCAPROPRIA_SIAC: Nullable<string>;
+    
+    [Column('PESOVARIAVEL_SIAC', [], 1)]
+    FPESOVARIAVEL_SIAC: Nullable<string>;
+    
+    [Column('PISCOFINS_SIAC', [], 1)]
+    FPISCOFINS_SIAC: Nullable<string>;
+    
+    [Column('CUSTOFOR', [])]
+    FCUSTOFOR: Nullable<Double>;
+    
+    [Column('PESOBRUTO', [], 11, 3)]
+    FPESOBRUTO: Nullable<Double>;
+    
+    [Column('CODFORNECEDOR', [], 30)]
+    FCODFORNECEDOR: Nullable<string>;
+    
+    [Column('DTALT_GER', [])]
+    FDTALT_GER: Nullable<TDateTime>;
+    
+    [Column('LOCALIZACAO', [], 30)]
+    FLOCALIZACAO: Nullable<string>;
+    
+    [Column('QTE_EMEMBALAGEM', [], 11, 3)]
+    FQTE_EMEMBALAGEM: Nullable<Double>;
+    
+    [Column('IAT', [], 1)]
+    FIAT: Nullable<string>;
+    
+    [Column('IPPT', [], 1)]
+    FIPPT: Nullable<string>;
+    
+    [Column('PERC_CPPIS', [], 9, 4)]
+    FPERC_CPPIS: Nullable<Double>;
+    
+    [Column('PERC_CPCOFINS', [], 9, 4)]
+    FPERC_CPCOFINS: Nullable<Double>;
+    
+    [Column('PROD_PROPRIA_SIAC', [], 1)]
+    FPROD_PROPRIA_SIAC: Nullable<string>;
+    
+    [Column('HASH', [], 40)]
+    FHASH: Nullable<string>;
+    
+    [Column('PERC_CPPISE', [], 9, 4)]
+    FPERC_CPPISE: Nullable<Double>;
+    
+    [Column('PERC_CPCOFINSE', [], 9, 4)]
+    FPERC_CPCOFINSE: Nullable<Double>;
+    
+    [Column('COMPOSICAO', [], 1)]
+    FCOMPOSICAO: Nullable<string>;
+    
+    [Column('CHAVE_NFE', [], 100)]
+    FCHAVE_NFE: Nullable<string>;
+    
+    [Column('CODGRADE', [])]
+    FCODGRADE: Nullable<Integer>;
+    
+    [Column('MODELO_GRADE', [], 20)]
+    FMODELO_GRADE: Nullable<string>;
+    
+    [Column('TAMANHO_GRADE', [], 20)]
+    FTAMANHO_GRADE: Nullable<string>;
+    
+    [Column('COR_GRADE', [], 20)]
+    FCOR_GRADE: Nullable<string>;
+    
+    [Column('PERCARGATRIB_SIAC', [], 4, 2)]
+    FPERCARGATRIB_SIAC: Nullable<Double>;
+    
+    [Column('KIT', [], 1)]
+    FKIT: Nullable<string>;
+    
+    [Column('INGREDIENTES', [], 200)]
+    FINGREDIENTES: Nullable<string>;
+    
+    [Column('COD_NATREC', [], 3)]
+    FCOD_NATREC: Nullable<string>;
+    
+    [Column('CEST', [], 7)]
+    FCEST: Nullable<string>;
+    
+    [Column('COD_ANP', [])]
+    FCOD_ANP: Nullable<Integer>;
+    
+    [Column('PERC_GLP', [], 9, 4)]
+    FPERC_GLP: Nullable<Double>;
+    
+    [Column('PERC_GNN', [], 9, 4)]
+    FPERC_GNN: Nullable<Double>;
+    
+    [Column('PERC_GNI', [], 9, 4)]
+    FPERC_GNI: Nullable<Double>;
+    
+    [Column('VALOR_PARTIDA', [], 12, 2)]
+    FVALOR_PARTIDA: Nullable<Double>;
+    
+    [Column('UND_TRIB', [], 2)]
+    FUND_TRIB: Nullable<string>;
+    
+    [Column('ATUPRECO_PAI', [], 1)]
+    FATUPRECO_PAI: Nullable<string>;
+    
+    [Column('REORGA', [])]
+    FREORGA: Nullable<Integer>;
+    
+    [Column('TIPO_IMOB', [], 1)]
+    FTIPO_IMOB: Nullable<string>;
+    
+    [Column('MESES_VIDA_UTIL', [])]
+    FMESES_VIDA_UTIL: Nullable<Integer>;
+    
+    [Column('FUNC_IMOB', [], 60)]
+    FFUNC_IMOB: Nullable<string>;
+    
+    [Column('CONTROLA_LOTE', [], 1)]
+    FCONTROLA_LOTE: Nullable<string>;
+    
+    [Column('MOTDESICMS', [])]
+    FMOTDESICMS: Nullable<Integer>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODALIQ', [], 'COD')]
+    FCODALIQ: Proxy<TTB_ALIQUOTA>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODALIQCOFINS_PR', [], 'COD')]
+    FCODALIQCOFINS_PR: Proxy<TTB_ALIQUOTACOFINS>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODALIQCOFINSE_PR', [], 'COD')]
+    FCODALIQCOFINSE_PR: Proxy<TTB_ALIQUOTACOFINS>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODALIQPIS_PR', [], 'COD')]
+    FCODALIQPIS_PR: Proxy<TTB_ALIQUOTAPIS>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODALIQPISE_PR', [], 'COD')]
+    FCODALIQPISE_PR: Proxy<TTB_ALIQUOTAPIS>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'CODEMP')]
+    [JoinColumn('CODCFOP_SIAC', [], 'COD')]
+    FCODEMP: Proxy<TTB_CFOPEMPRESA>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'COD')]
+    FCODEMP: Proxy<TTB_EMPRESA>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'CODEMP')]
+    [JoinColumn('CODFAB', [], 'COD')]
+    FCODEMP: Proxy<TTB_FABRICANTE>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODGEN_PR', [], 'COD')]
+    FCODGEN_PR: Proxy<TTB_GENEROITEM_SPED>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODRED', [], 'COD')]
+    FCODRED: Proxy<TTB_REDUCAO>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'CODEMP')]
+    [JoinColumn('CODSEC', [], 'COD')]
+    FCODEMP: Proxy<TTB_SECAO>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODSERV_PR', [], 'COD')]
+    FCODSERV_PR: Proxy<TTB_SERVINFORMATICA_SPED>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODSTCOFINS_PR', [], 'COD')]
+    FCODSTCOFINS_PR: Proxy<TTB_STCOFINS>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODSTCOFINSE_PR', [], 'COD')]
+    FCODSTCOFINSE_PR: Proxy<TTB_STCOFINS>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODSTPIS_PR', [], 'COD')]
+    FCODSTPIS_PR: Proxy<TTB_STPIS>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODSTPISE_PR', [], 'COD')]
+    FCODSTPISE_PR: Proxy<TTB_STPIS>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODSTRIB', [], 'COD')]
+    FCODSTRIB: Proxy<TTB_SITTRIBUTARIA>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'CODEMP')]
+    [JoinColumn('CODSUB', [], 'COD')]
+    FCODEMP: Proxy<TTB_SUBGRUPO>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('TIPOITEM_SPED_PR', [], 'COD')]
+    FTIPOITEM_SPED_PR: Proxy<TTB_TIPOITEM_SPED>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'CODEMP')]
+    [JoinColumn('CODUNID', [], 'COD')]
+    FCODEMP: Proxy<TTB_UNIDADE>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODSTRIBS', [], 'COD')]
+    FCODSTRIBS: Proxy<TTB_SITTRIBUTARIA>;
+    
+    [Association([TAssociationProp.Lazy], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODORIGEM', [], 'COD')]
+    FCODORIGEM: Proxy<TTB_PRODUTOORIGEM>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'CODEMP')]
+    [JoinColumn('CODPAI', [], 'COD')]
+    FCODEMP: Proxy<TPRODUTO>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'CODEMP')]
+    [JoinColumn('COD_CENTROCUSTO', [], 'COD')]
+    FCODEMP: Proxy<TTB_CENTRO_CUSTO>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'CODEMP')]
+    [JoinColumn('CODCONTA_IMOB', [], 'COD')]
+    FCODEMP: Proxy<TTB_PLANOCONTA>;
+    function GetCODALIQ: TTB_ALIQUOTA;
+    procedure SetCODALIQ(const Value: TTB_ALIQUOTA);
+    function GetCODALIQCOFINS_PR: TTB_ALIQUOTACOFINS;
+    procedure SetCODALIQCOFINS_PR(const Value: TTB_ALIQUOTACOFINS);
+    function GetCODALIQCOFINSE_PR: TTB_ALIQUOTACOFINS;
+    procedure SetCODALIQCOFINSE_PR(const Value: TTB_ALIQUOTACOFINS);
+    function GetCODALIQPIS_PR: TTB_ALIQUOTAPIS;
+    procedure SetCODALIQPIS_PR(const Value: TTB_ALIQUOTAPIS);
+    function GetCODALIQPISE_PR: TTB_ALIQUOTAPIS;
+    procedure SetCODALIQPISE_PR(const Value: TTB_ALIQUOTAPIS);
+    function GetCODEMP: TTB_CFOPEMPRESA;
+    procedure SetCODEMP(const Value: TTB_CFOPEMPRESA);
+    function GetCODEMP: TTB_EMPRESA;
+    procedure SetCODEMP(const Value: TTB_EMPRESA);
+    function GetCODEMP: TTB_FABRICANTE;
+    procedure SetCODEMP(const Value: TTB_FABRICANTE);
+    function GetCODGEN_PR: TTB_GENEROITEM_SPED;
+    procedure SetCODGEN_PR(const Value: TTB_GENEROITEM_SPED);
+    function GetCODRED: TTB_REDUCAO;
+    procedure SetCODRED(const Value: TTB_REDUCAO);
+    function GetCODEMP: TTB_SECAO;
+    procedure SetCODEMP(const Value: TTB_SECAO);
+    function GetCODSERV_PR: TTB_SERVINFORMATICA_SPED;
+    procedure SetCODSERV_PR(const Value: TTB_SERVINFORMATICA_SPED);
+    function GetCODSTCOFINS_PR: TTB_STCOFINS;
+    procedure SetCODSTCOFINS_PR(const Value: TTB_STCOFINS);
+    function GetCODSTCOFINSE_PR: TTB_STCOFINS;
+    procedure SetCODSTCOFINSE_PR(const Value: TTB_STCOFINS);
+    function GetCODSTPIS_PR: TTB_STPIS;
+    procedure SetCODSTPIS_PR(const Value: TTB_STPIS);
+    function GetCODSTPISE_PR: TTB_STPIS;
+    procedure SetCODSTPISE_PR(const Value: TTB_STPIS);
+    function GetCODSTRIB: TTB_SITTRIBUTARIA;
+    procedure SetCODSTRIB(const Value: TTB_SITTRIBUTARIA);
+    function GetCODEMP: TTB_SUBGRUPO;
+    procedure SetCODEMP(const Value: TTB_SUBGRUPO);
+    function GetTIPOITEM_SPED_PR: TTB_TIPOITEM_SPED;
+    procedure SetTIPOITEM_SPED_PR(const Value: TTB_TIPOITEM_SPED);
+    function GetCODEMP: TTB_UNIDADE;
+    procedure SetCODEMP(const Value: TTB_UNIDADE);
+    function GetCODSTRIBS: TTB_SITTRIBUTARIA;
+    procedure SetCODSTRIBS(const Value: TTB_SITTRIBUTARIA);
+    function GetCODORIGEM: TTB_PRODUTOORIGEM;
+    procedure SetCODORIGEM(const Value: TTB_PRODUTOORIGEM);
+    function GetCODEMP: TPRODUTO;
+    procedure SetCODEMP(const Value: TPRODUTO);
+    function GetCODEMP: TTB_CENTRO_CUSTO;
+    procedure SetCODEMP(const Value: TTB_CENTRO_CUSTO);
+    function GetCODEMP: TTB_PLANOCONTA;
+    procedure SetCODEMP(const Value: TTB_PLANOCONTA);
+  public
+    property COD: Integer read FCOD write FCOD;
+    property CODMER: Nullable<Integer> read FCODMER write FCODMER;
+    property CODPLU: Nullable<Integer> read FCODPLU write FCODPLU;
+    property PRODUTO: Nullable<string> read FPRODUTO write FPRODUTO;
+    property DESCRICAORESUMIDA: Nullable<string> read FDESCRICAORESUMIDA write FDESCRICAORESUMIDA;
+    property PRECO: Nullable<Double> read FPRECO write FPRECO;
+    property DTPRECO: Nullable<TDateTime> read FDTPRECO write FDTPRECO;
+    property FLAGPV: Nullable<string> read FFLAGPV write FFLAGPV;
+    property NBM: Nullable<string> read FNBM write FNBM;
+    property QTESTOQUE: Nullable<Double> read FQTESTOQUE write FQTESTOQUE;
+    property CUSTOMEDIO: Nullable<Double> read FCUSTOMEDIO write FCUSTOMEDIO;
+    property ULTIMOCUSTO: Nullable<Double> read FULTIMOCUSTO write FULTIMOCUSTO;
+    property QTEPREVENDA: Nullable<Double> read FQTEPREVENDA write FQTEPREVENDA;
+    property DTINC: Nullable<TDateTime> read FDTINC write FDTINC;
+    property DTALT: Nullable<TDateTime> read FDTALT write FDTALT;
+    property DTEXC: Nullable<TDateTime> read FDTEXC write FDTEXC;
+    property EXCLUIDO: Nullable<string> read FEXCLUIDO write FEXCLUIDO;
+    property EXCPISCO: Nullable<string> read FEXCPISCO write FEXCPISCO;
+    property ISENTAPISCO: Nullable<string> read FISENTAPISCO write FISENTAPISCO;
+    property TIPOPRO: Nullable<string> read FTIPOPRO write FTIPOPRO;
+    property FLAGDESC: Nullable<string> read FFLAGDESC write FFLAGDESC;
+    property COMPRA_ESP: Nullable<string> read FCOMPRA_ESP write FCOMPRA_ESP;
+    property PERCDESC: Nullable<Double> read FPERCDESC write FPERCDESC;
+    property OBS_PV: Nullable<string> read FOBS_PV write FOBS_PV;
+    property SOEAN: Nullable<string> read FSOEAN write FSOEAN;
+    property ESTMIN: Nullable<Double> read FESTMIN write FESTMIN;
+    property ESTMAX: Nullable<Double> read FESTMAX write FESTMAX;
+    property MEDIA_ULTMES: Nullable<Double> read FMEDIA_ULTMES write FMEDIA_ULTMES;
+    property MVA: Nullable<Double> read FMVA write FMVA;
+    property PERCOM: Nullable<Double> read FPERCOM write FPERCOM;
+    property NUMETIQUETA_SIAC: Nullable<string> read FNUMETIQUETA_SIAC write FNUMETIQUETA_SIAC;
+    property TIPO_SIAC: Nullable<string> read FTIPO_SIAC write FTIPO_SIAC;
+    property ORIGEMPRO_SIAC: Nullable<string> read FORIGEMPRO_SIAC write FORIGEMPRO_SIAC;
+    property DESCONTO_SIAC: Nullable<string> read FDESCONTO_SIAC write FDESCONTO_SIAC;
+    property DIGITAPRECO_SIAC: Nullable<string> read FDIGITAPRECO_SIAC write FDIGITAPRECO_SIAC;
+    property QTEOBRIG_SIAC: Nullable<string> read FQTEOBRIG_SIAC write FQTEOBRIG_SIAC;
+    property QTEAUTORIZA_SIAC: Nullable<string> read FQTEAUTORIZA_SIAC write FQTEAUTORIZA_SIAC;
+    property MARCAPROPRIA_SIAC: Nullable<string> read FMARCAPROPRIA_SIAC write FMARCAPROPRIA_SIAC;
+    property PESOVARIAVEL_SIAC: Nullable<string> read FPESOVARIAVEL_SIAC write FPESOVARIAVEL_SIAC;
+    property PISCOFINS_SIAC: Nullable<string> read FPISCOFINS_SIAC write FPISCOFINS_SIAC;
+    property CUSTOFOR: Nullable<Double> read FCUSTOFOR write FCUSTOFOR;
+    property PESOBRUTO: Nullable<Double> read FPESOBRUTO write FPESOBRUTO;
+    property CODFORNECEDOR: Nullable<string> read FCODFORNECEDOR write FCODFORNECEDOR;
+    property DTALT_GER: Nullable<TDateTime> read FDTALT_GER write FDTALT_GER;
+    property LOCALIZACAO: Nullable<string> read FLOCALIZACAO write FLOCALIZACAO;
+    property QTE_EMEMBALAGEM: Nullable<Double> read FQTE_EMEMBALAGEM write FQTE_EMEMBALAGEM;
+    property IAT: Nullable<string> read FIAT write FIAT;
+    property IPPT: Nullable<string> read FIPPT write FIPPT;
+    property PERC_CPPIS: Nullable<Double> read FPERC_CPPIS write FPERC_CPPIS;
+    property PERC_CPCOFINS: Nullable<Double> read FPERC_CPCOFINS write FPERC_CPCOFINS;
+    property PROD_PROPRIA_SIAC: Nullable<string> read FPROD_PROPRIA_SIAC write FPROD_PROPRIA_SIAC;
+    property HASH: Nullable<string> read FHASH write FHASH;
+    property PERC_CPPISE: Nullable<Double> read FPERC_CPPISE write FPERC_CPPISE;
+    property PERC_CPCOFINSE: Nullable<Double> read FPERC_CPCOFINSE write FPERC_CPCOFINSE;
+    property COMPOSICAO: Nullable<string> read FCOMPOSICAO write FCOMPOSICAO;
+    property CHAVE_NFE: Nullable<string> read FCHAVE_NFE write FCHAVE_NFE;
+    property CODGRADE: Nullable<Integer> read FCODGRADE write FCODGRADE;
+    property MODELO_GRADE: Nullable<string> read FMODELO_GRADE write FMODELO_GRADE;
+    property TAMANHO_GRADE: Nullable<string> read FTAMANHO_GRADE write FTAMANHO_GRADE;
+    property COR_GRADE: Nullable<string> read FCOR_GRADE write FCOR_GRADE;
+    property PERCARGATRIB_SIAC: Nullable<Double> read FPERCARGATRIB_SIAC write FPERCARGATRIB_SIAC;
+    property KIT: Nullable<string> read FKIT write FKIT;
+    property INGREDIENTES: Nullable<string> read FINGREDIENTES write FINGREDIENTES;
+    property COD_NATREC: Nullable<string> read FCOD_NATREC write FCOD_NATREC;
+    property CEST: Nullable<string> read FCEST write FCEST;
+    property COD_ANP: Nullable<Integer> read FCOD_ANP write FCOD_ANP;
+    property PERC_GLP: Nullable<Double> read FPERC_GLP write FPERC_GLP;
+    property PERC_GNN: Nullable<Double> read FPERC_GNN write FPERC_GNN;
+    property PERC_GNI: Nullable<Double> read FPERC_GNI write FPERC_GNI;
+    property VALOR_PARTIDA: Nullable<Double> read FVALOR_PARTIDA write FVALOR_PARTIDA;
+    property UND_TRIB: Nullable<string> read FUND_TRIB write FUND_TRIB;
+    property ATUPRECO_PAI: Nullable<string> read FATUPRECO_PAI write FATUPRECO_PAI;
+    property REORGA: Nullable<Integer> read FREORGA write FREORGA;
+    property TIPO_IMOB: Nullable<string> read FTIPO_IMOB write FTIPO_IMOB;
+    property MESES_VIDA_UTIL: Nullable<Integer> read FMESES_VIDA_UTIL write FMESES_VIDA_UTIL;
+    property FUNC_IMOB: Nullable<string> read FFUNC_IMOB write FFUNC_IMOB;
+    property CONTROLA_LOTE: Nullable<string> read FCONTROLA_LOTE write FCONTROLA_LOTE;
+    property MOTDESICMS: Nullable<Integer> read FMOTDESICMS write FMOTDESICMS;
+    property CODALIQ: TTB_ALIQUOTA read GetCODALIQ write SetCODALIQ;
+    property CODALIQCOFINS_PR: TTB_ALIQUOTACOFINS read GetCODALIQCOFINS_PR write SetCODALIQCOFINS_PR;
+    property CODALIQCOFINSE_PR: TTB_ALIQUOTACOFINS read GetCODALIQCOFINSE_PR write SetCODALIQCOFINSE_PR;
+    property CODALIQPIS_PR: TTB_ALIQUOTAPIS read GetCODALIQPIS_PR write SetCODALIQPIS_PR;
+    property CODALIQPISE_PR: TTB_ALIQUOTAPIS read GetCODALIQPISE_PR write SetCODALIQPISE_PR;
+    property CODEMP: TTB_CFOPEMPRESA read GetCODEMP write SetCODEMP;
+    property CODEMP: TTB_EMPRESA read GetCODEMP write SetCODEMP;
+    property CODEMP: TTB_FABRICANTE read GetCODEMP write SetCODEMP;
+    property CODGEN_PR: TTB_GENEROITEM_SPED read GetCODGEN_PR write SetCODGEN_PR;
+    property CODRED: TTB_REDUCAO read GetCODRED write SetCODRED;
+    property CODEMP: TTB_SECAO read GetCODEMP write SetCODEMP;
+    property CODSERV_PR: TTB_SERVINFORMATICA_SPED read GetCODSERV_PR write SetCODSERV_PR;
+    property CODSTCOFINS_PR: TTB_STCOFINS read GetCODSTCOFINS_PR write SetCODSTCOFINS_PR;
+    property CODSTCOFINSE_PR: TTB_STCOFINS read GetCODSTCOFINSE_PR write SetCODSTCOFINSE_PR;
+    property CODSTPIS_PR: TTB_STPIS read GetCODSTPIS_PR write SetCODSTPIS_PR;
+    property CODSTPISE_PR: TTB_STPIS read GetCODSTPISE_PR write SetCODSTPISE_PR;
+    property CODSTRIB: TTB_SITTRIBUTARIA read GetCODSTRIB write SetCODSTRIB;
+    property CODEMP: TTB_SUBGRUPO read GetCODEMP write SetCODEMP;
+    property TIPOITEM_SPED_PR: TTB_TIPOITEM_SPED read GetTIPOITEM_SPED_PR write SetTIPOITEM_SPED_PR;
+    property CODEMP: TTB_UNIDADE read GetCODEMP write SetCODEMP;
+    property CODSTRIBS: TTB_SITTRIBUTARIA read GetCODSTRIBS write SetCODSTRIBS;
+    property CODORIGEM: TTB_PRODUTOORIGEM read GetCODORIGEM write SetCODORIGEM;
+    property CODEMP: TPRODUTO read GetCODEMP write SetCODEMP;
+    property CODEMP: TTB_CENTRO_CUSTO read GetCODEMP write SetCODEMP;
+    property CODEMP: TTB_PLANOCONTA read GetCODEMP write SetCODEMP;
+  end;
+  
+
+implementation
+
+{ TPRODUTO }
+
+function TPRODUTO.GetCODALIQ: TTB_ALIQUOTA;
+begin
+  result := FCODALIQ.Value;
+end;
+
+procedure TPRODUTO.SetCODALIQ(const Value: TTB_ALIQUOTA);
+begin
+  FCODALIQ.Value := Value;
+end;
+
+function TPRODUTO.GetCODALIQCOFINS_PR: TTB_ALIQUOTACOFINS;
+begin
+  result := FCODALIQCOFINS_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODALIQCOFINS_PR(const Value: TTB_ALIQUOTACOFINS);
+begin
+  FCODALIQCOFINS_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODALIQCOFINSE_PR: TTB_ALIQUOTACOFINS;
+begin
+  result := FCODALIQCOFINSE_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODALIQCOFINSE_PR(const Value: TTB_ALIQUOTACOFINS);
+begin
+  FCODALIQCOFINSE_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODALIQPIS_PR: TTB_ALIQUOTAPIS;
+begin
+  result := FCODALIQPIS_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODALIQPIS_PR(const Value: TTB_ALIQUOTAPIS);
+begin
+  FCODALIQPIS_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODALIQPISE_PR: TTB_ALIQUOTAPIS;
+begin
+  result := FCODALIQPISE_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODALIQPISE_PR(const Value: TTB_ALIQUOTAPIS);
+begin
+  FCODALIQPISE_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TTB_CFOPEMPRESA;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TTB_CFOPEMPRESA);
+begin
+  FCODEMP.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TTB_EMPRESA;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TTB_EMPRESA);
+begin
+  FCODEMP.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TTB_FABRICANTE;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TTB_FABRICANTE);
+begin
+  FCODEMP.Value := Value;
+end;
+
+function TPRODUTO.GetCODGEN_PR: TTB_GENEROITEM_SPED;
+begin
+  result := FCODGEN_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODGEN_PR(const Value: TTB_GENEROITEM_SPED);
+begin
+  FCODGEN_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODRED: TTB_REDUCAO;
+begin
+  result := FCODRED.Value;
+end;
+
+procedure TPRODUTO.SetCODRED(const Value: TTB_REDUCAO);
+begin
+  FCODRED.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TTB_SECAO;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TTB_SECAO);
+begin
+  FCODEMP.Value := Value;
+end;
+
+function TPRODUTO.GetCODSERV_PR: TTB_SERVINFORMATICA_SPED;
+begin
+  result := FCODSERV_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODSERV_PR(const Value: TTB_SERVINFORMATICA_SPED);
+begin
+  FCODSERV_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODSTCOFINS_PR: TTB_STCOFINS;
+begin
+  result := FCODSTCOFINS_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODSTCOFINS_PR(const Value: TTB_STCOFINS);
+begin
+  FCODSTCOFINS_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODSTCOFINSE_PR: TTB_STCOFINS;
+begin
+  result := FCODSTCOFINSE_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODSTCOFINSE_PR(const Value: TTB_STCOFINS);
+begin
+  FCODSTCOFINSE_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODSTPIS_PR: TTB_STPIS;
+begin
+  result := FCODSTPIS_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODSTPIS_PR(const Value: TTB_STPIS);
+begin
+  FCODSTPIS_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODSTPISE_PR: TTB_STPIS;
+begin
+  result := FCODSTPISE_PR.Value;
+end;
+
+procedure TPRODUTO.SetCODSTPISE_PR(const Value: TTB_STPIS);
+begin
+  FCODSTPISE_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODSTRIB: TTB_SITTRIBUTARIA;
+begin
+  result := FCODSTRIB.Value;
+end;
+
+procedure TPRODUTO.SetCODSTRIB(const Value: TTB_SITTRIBUTARIA);
+begin
+  FCODSTRIB.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TTB_SUBGRUPO;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TTB_SUBGRUPO);
+begin
+  FCODEMP.Value := Value;
+end;
+
+function TPRODUTO.GetTIPOITEM_SPED_PR: TTB_TIPOITEM_SPED;
+begin
+  result := FTIPOITEM_SPED_PR.Value;
+end;
+
+procedure TPRODUTO.SetTIPOITEM_SPED_PR(const Value: TTB_TIPOITEM_SPED);
+begin
+  FTIPOITEM_SPED_PR.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TTB_UNIDADE;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TTB_UNIDADE);
+begin
+  FCODEMP.Value := Value;
+end;
+
+function TPRODUTO.GetCODSTRIBS: TTB_SITTRIBUTARIA;
+begin
+  result := FCODSTRIBS.Value;
+end;
+
+procedure TPRODUTO.SetCODSTRIBS(const Value: TTB_SITTRIBUTARIA);
+begin
+  FCODSTRIBS.Value := Value;
+end;
+
+function TPRODUTO.GetCODORIGEM: TTB_PRODUTOORIGEM;
+begin
+  result := FCODORIGEM.Value;
+end;
+
+procedure TPRODUTO.SetCODORIGEM(const Value: TTB_PRODUTOORIGEM);
+begin
+  FCODORIGEM.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TPRODUTO;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TPRODUTO);
+begin
+  FCODEMP.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TTB_CENTRO_CUSTO;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TTB_CENTRO_CUSTO);
+begin
+  FCODEMP.Value := Value;
+end;
+
+function TPRODUTO.GetCODEMP: TTB_PLANOCONTA;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure TPRODUTO.SetCODEMP(const Value: TTB_PLANOCONTA);
+begin
+  FCODEMP.Value := Value;
+end;
+
+initialization
+  RegisterEntity(TPRODUTO);
+
+finalization
+
+end.

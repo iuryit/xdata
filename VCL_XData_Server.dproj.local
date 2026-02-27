@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2020/06/23 16:44:20.000.190,=E:\Documentos\Documents\Embarcadero\Studio\Projects\ConnectionModule.pas</Transaction>
+    <Transaction>2020/06/23 16:44:20.000.126,=E:\Documentos\Documents\Embarcadero\Studio\Projects\Server.pas</Transaction>
+    <Transaction>2020/06/23 16:44:20.000.229,=E:\Documentos\Documents\Embarcadero\Studio\Projects\MainForm.pas</Transaction>
+    <Transaction>2020/06/23 16:44:52.000.353,E:\Documentos\Documents\Embarcadero\Studio\Projects\ConnectionModule.dfm=E:\Iury\Trenamento\Xdata\ConnectionModule.dfm</Transaction>
+    <Transaction>2020/06/23 16:44:52.000.353,E:\Documentos\Documents\Embarcadero\Studio\Projects\ConnectionModule.pas=E:\Iury\Trenamento\Xdata\ConnectionModule.pas</Transaction>
+    <Transaction>2020/06/23 16:45:00.000.890,E:\Documentos\Documents\Embarcadero\Studio\Projects\Server.pas=E:\Iury\Trenamento\Xdata\Server.pas</Transaction>
+    <Transaction>2020/06/23 16:45:04.000.673,E:\Documentos\Documents\Embarcadero\Studio\Projects\MainForm.pas=E:\Iury\Trenamento\Xdata\MainForm.pas</Transaction>
+    <Transaction>2020/06/23 16:45:04.000.673,E:\Documentos\Documents\Embarcadero\Studio\Projects\MainForm.dfm=E:\Iury\Trenamento\Xdata\MainForm.dfm</Transaction>
+    <Transaction>2020/06/23 16:45:06.000.719,E:\Documentos\Documents\Embarcadero\Studio\Projects\VCL_XData_Server.dproj=E:\Iury\Trenamento\Xdata\VCL_XData_Server.dproj</Transaction>
+    <Transaction>2020/06/23 16:52:52.000.741,=E:\Iury\Trenamento\Xdata\Model\Entidades\Model.Entidade.PVenda.pas</Transaction>
+    <Transaction>2020/06/23 16:52:52.000.679,=E:\Iury\Trenamento\Xdata\Model\Entidades\Model.Entidade.CondPGTO.pas</Transaction>
+    <Transaction>2020/06/23 16:52:52.000.723,=E:\Iury\Trenamento\Xdata\Model\Entidades\Model.Entidade.Profissional.pas</Transaction>
+    <Transaction>2020/06/23 16:52:52.000.705,=E:\Iury\Trenamento\Xdata\Model\Entidades\Model.Entidade.Produto.pas</Transaction>
+    <Transaction>2020/06/23 16:52:52.000.644,=E:\Iury\Trenamento\Xdata\Model\Entidades\Model.Entidade.Cliente.pas</Transaction>
+    <Transaction>2020/06/23 16:52:52.000.759,=E:\Iury\Trenamento\Xdata\Model\Entidades\Model.Entidade.PVendaItem.pas</Transaction>
+    <Transaction>2020/06/23 16:52:52.000.781,=E:\Iury\Trenamento\Xdata\Model\Entidades\Model.Entidade.Vendedor.pas</Transaction>
+  </Transactions>
+</BorlandProject>

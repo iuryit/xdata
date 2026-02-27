@@ -1,0 +1,80 @@
+unit Model.Entidade.Vendedor;
+
+interface
+
+uses
+  SysUtils, 
+  Generics.Collections, 
+  Aurelius.Mapping.Attributes, 
+  Aurelius.Types.Blob, 
+  Aurelius.Types.DynamicProperties, 
+  Aurelius.Types.Nullable, 
+  Aurelius.Types.Proxy;
+
+type
+  VENDEDOR = class;
+  
+  [Entity]
+  [Table('TB_VENDEDOR')]
+  [Id('FCODEMP', TIdGenerator.None)]
+  [Id('FCOD', TIdGenerator.None)]
+  VENDEDOR = class
+  private
+    [Column('COD', [TColumnProp.Required])]
+    FCOD: Integer;
+    
+    [Column('VENDEDOR', [], 40)]
+    FVENDEDOR: Nullable<string>;
+    
+    [Column('COMISSAO', [], 9, 4)]
+    FCOMISSAO: Nullable<Double>;
+    
+    [Column('DTINC', [])]
+    FDTINC: Nullable<TDateTime>;
+    
+    [Column('DTALT', [])]
+    FDTALT: Nullable<TDateTime>;
+    
+    [Column('DTEXC', [])]
+    FDTEXC: Nullable<TDateTime>;
+    
+    [Column('EXCLUIDO', [], 1)]
+    FEXCLUIDO: Nullable<string>;
+    
+    [Association([TAssociationProp.Lazy, TAssociationProp.Required], CascadeTypeAll - [TCascadeType.Remove])]
+    [JoinColumn('CODEMP', [TColumnProp.Required], 'COD')]
+    FCODEMP: Proxy<TTB_EMPRESA>;
+    function GetCODEMP: TTB_EMPRESA;
+    procedure SetCODEMP(const Value: TTB_EMPRESA);
+  public
+    property COD: Integer read FCOD write FCOD;
+    property VENDEDOR: Nullable<string> read FVENDEDOR write FVENDEDOR;
+    property COMISSAO: Nullable<Double> read FCOMISSAO write FCOMISSAO;
+    property DTINC: Nullable<TDateTime> read FDTINC write FDTINC;
+    property DTALT: Nullable<TDateTime> read FDTALT write FDTALT;
+    property DTEXC: Nullable<TDateTime> read FDTEXC write FDTEXC;
+    property EXCLUIDO: Nullable<string> read FEXCLUIDO write FEXCLUIDO;
+    property CODEMP: TTB_EMPRESA read GetCODEMP write SetCODEMP;
+  end;
+  
+
+implementation
+
+{ VENDEDOR }
+
+function VENDEDOR.GetCODEMP: TTB_EMPRESA;
+begin
+  result := FCODEMP.Value;
+end;
+
+procedure VENDEDOR.SetCODEMP(const Value: TTB_EMPRESA);
+begin
+  FCODEMP.Value := Value;
+end;
+
+initialization
+  RegisterEntity(VENDEDOR);
+
+finalization
+
+end.

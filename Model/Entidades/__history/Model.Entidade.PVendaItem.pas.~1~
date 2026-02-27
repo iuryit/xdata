@@ -1,0 +1,165 @@
+unit Model.Entidade.PVendaItem;
+
+interface
+
+uses
+  SysUtils, 
+  Generics.Collections, 
+  Aurelius.Mapping.Attributes, 
+  Aurelius.Types.Blob, 
+  Aurelius.Types.DynamicProperties, 
+  Aurelius.Types.Nullable, 
+  Aurelius.Types.Proxy;
+
+type
+  TPVENDAITEM = class;
+  
+  [Entity]
+  [Table('TB_PVENDAITEM')]
+  [Id('FCODEMP', TIdGenerator.None)]
+  [Id('FCOD', TIdGenerator.None)]
+  TPVENDAITEM = class
+  private
+    [Column('CODEMP', [TColumnProp.Required])]
+    FCODEMP: Integer;
+    
+    [Column('COD', [TColumnProp.Required])]
+    FCOD: Integer;
+    
+    [Column('CODPVENDA', [])]
+    FCODPVENDA: Nullable<Integer>;
+    
+    [Column('NUMITEM_PV', [])]
+    FNUMITEM_PV: Nullable<Integer>;
+    
+    [Column('CODPROD_PV', [])]
+    FCODPROD_PV: Nullable<Integer>;
+    
+    [Column('QTE_PV', [], 11, 3)]
+    FQTE_PV: Nullable<Double>;
+    
+    [Column('VALOR_PV', [])]
+    FVALOR_PV: Nullable<Double>;
+    
+    [Column('PERCDESC_PV', [], 9, 4)]
+    FPERCDESC_PV: Nullable<Double>;
+    
+    [Column('VALORDESCITEM_PV', [], 12, 2)]
+    FVALORDESCITEM_PV: Nullable<Double>;
+    
+    [Column('VALORDESCGERAL_PV', [], 15, 4)]
+    FVALORDESCGERAL_PV: Nullable<Double>;
+    
+    [Column('CANCELADO', [], 1)]
+    FCANCELADO: Nullable<string>;
+    
+    [Column('DTCANCELADO', [])]
+    FDTCANCELADO: Nullable<TDateTime>;
+    
+    [Column('DTINC', [])]
+    FDTINC: Nullable<TDateTime>;
+    
+    [Column('DTALT', [])]
+    FDTALT: Nullable<TDateTime>;
+    
+    [Column('DTEXC', [])]
+    FDTEXC: Nullable<TDateTime>;
+    
+    [Column('EXCLUIDO', [], 1)]
+    FEXCLUIDO: Nullable<string>;
+    
+    [Column('EMITIUNF', [], 1)]
+    FEMITIUNF: Nullable<string>;
+    
+    [Column('CODNFSAIT', [])]
+    FCODNFSAIT: Nullable<Integer>;
+    
+    [Column('ENTREGA', [], 1)]
+    FENTREGA: Nullable<string>;
+    
+    [Column('DTENTREGA', [])]
+    FDTENTREGA: Nullable<TDateTime>;
+    
+    [Column('CODIGOS', [], 20)]
+    FCODIGOS: Nullable<string>;
+    
+    [Column('PESOBRUTO_PV', [], 11, 3)]
+    FPESOBRUTO_PV: Nullable<Double>;
+    
+    [Column('HASH', [], 40)]
+    FHASH: Nullable<string>;
+    
+    [Column('COO', [])]
+    FCOO: Nullable<Integer>;
+    
+    [Column('CCF', [])]
+    FCCF: Nullable<Integer>;
+    
+    [Column('CODIT_OR', [])]
+    FCODIT_OR: Nullable<Integer>;
+    
+    [Column('PERCACRE_PV', [], 9, 4)]
+    FPERCACRE_PV: Nullable<Double>;
+    
+    [Column('VALORACREITEM_PV', [], 12, 2)]
+    FVALORACREITEM_PV: Nullable<Double>;
+    
+    [Column('VALORACREGERAL_PV', [], 15, 4)]
+    FVALORACREGERAL_PV: Nullable<Double>;
+    
+    [Column('DESC_COMPL_PROD', [], 60)]
+    FDESC_COMPL_PROD: Nullable<string>;
+    
+    [Column('CODMOBILE', [])]
+    FCODMOBILE: Nullable<Integer>;
+    
+    [Column('CODPROD_LOTE', [])]
+    FCODPROD_LOTE: Nullable<Integer>;
+    
+    [Column('CODCUP', [])]
+    FCODCUP: Nullable<Integer>;
+  public
+    property CODEMP: Integer read FCODEMP write FCODEMP;
+    property COD: Integer read FCOD write FCOD;
+    property CODPVENDA: Nullable<Integer> read FCODPVENDA write FCODPVENDA;
+    property NUMITEM_PV: Nullable<Integer> read FNUMITEM_PV write FNUMITEM_PV;
+    property CODPROD_PV: Nullable<Integer> read FCODPROD_PV write FCODPROD_PV;
+    property QTE_PV: Nullable<Double> read FQTE_PV write FQTE_PV;
+    property VALOR_PV: Nullable<Double> read FVALOR_PV write FVALOR_PV;
+    property PERCDESC_PV: Nullable<Double> read FPERCDESC_PV write FPERCDESC_PV;
+    property VALORDESCITEM_PV: Nullable<Double> read FVALORDESCITEM_PV write FVALORDESCITEM_PV;
+    property VALORDESCGERAL_PV: Nullable<Double> read FVALORDESCGERAL_PV write FVALORDESCGERAL_PV;
+    property CANCELADO: Nullable<string> read FCANCELADO write FCANCELADO;
+    property DTCANCELADO: Nullable<TDateTime> read FDTCANCELADO write FDTCANCELADO;
+    property DTINC: Nullable<TDateTime> read FDTINC write FDTINC;
+    property DTALT: Nullable<TDateTime> read FDTALT write FDTALT;
+    property DTEXC: Nullable<TDateTime> read FDTEXC write FDTEXC;
+    property EXCLUIDO: Nullable<string> read FEXCLUIDO write FEXCLUIDO;
+    property EMITIUNF: Nullable<string> read FEMITIUNF write FEMITIUNF;
+    property CODNFSAIT: Nullable<Integer> read FCODNFSAIT write FCODNFSAIT;
+    property ENTREGA: Nullable<string> read FENTREGA write FENTREGA;
+    property DTENTREGA: Nullable<TDateTime> read FDTENTREGA write FDTENTREGA;
+    property CODIGOS: Nullable<string> read FCODIGOS write FCODIGOS;
+    property PESOBRUTO_PV: Nullable<Double> read FPESOBRUTO_PV write FPESOBRUTO_PV;
+    property HASH: Nullable<string> read FHASH write FHASH;
+    property COO: Nullable<Integer> read FCOO write FCOO;
+    property CCF: Nullable<Integer> read FCCF write FCCF;
+    property CODIT_OR: Nullable<Integer> read FCODIT_OR write FCODIT_OR;
+    property PERCACRE_PV: Nullable<Double> read FPERCACRE_PV write FPERCACRE_PV;
+    property VALORACREITEM_PV: Nullable<Double> read FVALORACREITEM_PV write FVALORACREITEM_PV;
+    property VALORACREGERAL_PV: Nullable<Double> read FVALORACREGERAL_PV write FVALORACREGERAL_PV;
+    property DESC_COMPL_PROD: Nullable<string> read FDESC_COMPL_PROD write FDESC_COMPL_PROD;
+    property CODMOBILE: Nullable<Integer> read FCODMOBILE write FCODMOBILE;
+    property CODPROD_LOTE: Nullable<Integer> read FCODPROD_LOTE write FCODPROD_LOTE;
+    property CODCUP: Nullable<Integer> read FCODCUP write FCODCUP;
+  end;
+  
+
+implementation
+
+initialization
+  RegisterEntity(TPVENDAITEM);
+
+finalization
+
+end.
